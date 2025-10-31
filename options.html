@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ตั้งค่า Public IP Injector</title>
+  <style>
+    body{font-family:Segoe UI,Arial; padding:12px;}
+    .row{display:flex;align-items:center;gap:8px;margin:6px 0}
+    input[type=text]{padding:6px;min-width:220px}
+    button{padding:6px 8px}
+    .list{margin-top:12px}
+  </style>
+</head>
+<body>
+  <h2>ตั้งค่า Public IP Injector</h2>
+  <p>เพิ่มคู่ <strong>URL pattern</strong> และ <strong>element id</strong> ที่ต้องการให้แทรก public IP</p>
+
+  <div>
+    <label>URL / pattern (ตัวอย่าง: example.com, https://example.com/page)</label><br />
+    <input type="text" id="pattern" placeholder="กรอก URL หรือ pattern" />
+  </div>
+  <div style="margin-top:8px">
+    <label>element id (เฉพาะ id เท่านั้น)</label><br />
+    <input type="text" id="elementId" placeholder="element id เช่น input-ip" />
+  </div>
+  <div style="margin-top:8px">
+    <button id="add">เพิ่ม</button>
+    <button id="saveAll">บันทึก</button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <hr />
+  <p>หมายเหตุ: extension จะวิ่งบนทุกหน้า (content script) แต่จะทำงานเฉพาะหน้าที่ตรงกับ pattern ที่คุณเพิ่มไว้</p>
+
+  <script src="options.js"></script>
+</body>
+</html>
